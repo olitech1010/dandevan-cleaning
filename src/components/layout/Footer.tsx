@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, Globe } from 'lucide-react';
 
 const QUICK_LINKS = [
   { name: 'Home', href: '/' },
@@ -16,9 +16,9 @@ const SERVICE_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { name: 'Facebook', icon: Facebook, href: '#' },
-  { name: 'Instagram', icon: Instagram, href: '#' },
-  { name: 'LinkedIn', icon: Linkedin, href: '#' },
+  { name: 'Website', icon: Globe, href: '#' },
+  { name: 'Instagram', icon: Globe, href: '#' },
+  { name: 'LinkedIn', icon: Globe, href: '#' },
 ];
 
 export function Footer() {

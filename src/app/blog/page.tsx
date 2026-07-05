@@ -16,8 +16,8 @@ export default async function BlogListingPage() {
   const supabase = await createClient();
   const { data: posts, error } = await supabase
     .from('blog_posts')
-    .select('id, title, slug, excerpt, date, cover_image')
-    .order('date', { ascending: false });
+    .select('id, title, slug, excerpt, published_at')
+    .order('published_at', { ascending: false });
 
   return (
     <>
@@ -40,25 +40,16 @@ export default async function BlogListingPage() {
                 <Link href={`/blog/${post.slug}`} className="group block h-full">
                   <article className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 h-full flex flex-col transition-shadow hover:shadow-md">
                     <div className="relative h-48 w-full bg-slate-200 overflow-hidden">
-                      {post.cover_image ? (
-                        <Image 
-                          src={post.cover_image} 
-                          alt={post.title} 
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
                         <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
                           <span className="text-primary/40 font-semibold">Dandevan</span>
                         </div>
-                      )}
                     </div>
                     
                     <div className="p-6 flex flex-col flex-1">
                       <div className="flex items-center gap-2 text-sm text-slate-500 mb-3">
                         <CalendarDays className="w-4 h-4" />
-                        <time dateTime={post.date}>
-                          {new Date(post.date).toLocaleDateString('en-GB', { 
+                        <time dateTime={post.published_at}>
+                          {new Date(post.published_at).toLocaleDateString('en-GB', { 
                             day: 'numeric', 
                             month: 'long', 
                             year: 'numeric' 
